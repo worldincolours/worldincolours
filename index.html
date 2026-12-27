@@ -6,10 +6,10 @@
 <title>WorldInColours — Botanical Prints, Instant Download</title>
 <meta name="description" content="Botanical prints — instant download digital art for your walls. Watercolour flowers, houseplants, trees and vintage illustrations, from $2.99.">
 <link rel="icon" href="images/logo.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="preload" href="fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 <div class="announce">
@@ -18,7 +18,7 @@
 </div>
 <header class="site-header">
   <a class="brand" href="#">
-    <img src="images/logo.jpg" alt="WorldInColours logo" width="56" height="56">
+    <img src="images/logo.jpg" alt="WorldInColours logo" width="46" height="46">
     <span>WorldInColours</span>
   </a>
   <nav>
@@ -27,7 +27,7 @@
     <a href="https://payhip.com/WorldInColours" target="_blank" rel="noopener">Payhip store</a>
     <a href="https://www.pinterest.com/worldincoloursro/" target="_blank" rel="noopener" class="nav-italic">Pinterest</a>
   </nav>
-  <svg class="wavy" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 15 1 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 T 210 6 T 240 6 T 270 6 T 300 6 T 330 6 T 360 6 T 390 6 T 420 6 T 450 6 T 480 6 T 510 6 T 540 6 T 570 6 T 600 6 T 630 6 T 660 6 T 690 6 T 720 6 T 750 6 T 780 6 T 810 6 T 840 6 T 870 6 T 900 6 T 930 6 T 960 6 T 990 6 T 1020 6 T 1050 6 T 1080 6 T 1110 6 T 1140 6 T 1170 6 T 1200 6" fill="none" stroke="#c2b49a" stroke-width="1.5"/></svg>
+  <div class="wavy" aria-hidden="true"></div>
 </header>
 
 <section class="hero">
@@ -35,10 +35,10 @@
   <div class="hero-text">
     <h1>Botanical prints &mdash; <em>instant download</em> digital art for your walls.</h1>
     <p class="hero-sub">32 premium watercolour botanical prints, remade at high resolution. Buy once, download instantly, print at home.</p>
-    <p class="hero-cta"><a class="btn" href="#shop">Shop the collection<svg class="cta-wave" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 12.5 1 25 6 T 50 6 T 75 6 T 100 6 T 125 6 T 150 6 T 175 6 T 200 6" fill="none" stroke="#c2b49a" stroke-width="1.5"/></svg></a></p>
+    <p class="hero-cta"><a class="btn" href="#shop">Shop the collection</a></p>
     <p class="hero-note">from $2.99 &middot; no shipping, no waiting</p>
   </div>
-  <svg class="wavy" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 15 1 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 T 210 6 T 240 6 T 270 6 T 300 6 T 330 6 T 360 6 T 390 6 T 420 6 T 450 6 T 480 6 T 510 6 T 540 6 T 570 6 T 600 6 T 630 6 T 660 6 T 690 6 T 720 6 T 750 6 T 780 6 T 810 6 T 840 6 T 870 6 T 900 6 T 930 6 T 960 6 T 990 6 T 1020 6 T 1050 6 T 1080 6 T 1110 6 T 1140 6 T 1170 6 T 1200 6" fill="none" stroke="#c2b49a" stroke-width="1.5"/></svg>
+  <div class="wavy" aria-hidden="true"></div>
 </section>
 <div class="motif-band" aria-hidden="true"></div>
 
@@ -312,7 +312,7 @@
   </div>
 </main>
 
-<svg class="wavy" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 15 1 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 T 210 6 T 240 6 T 270 6 T 300 6 T 330 6 T 360 6 T 390 6 T 420 6 T 450 6 T 480 6 T 510 6 T 540 6 T 570 6 T 600 6 T 630 6 T 660 6 T 690 6 T 720 6 T 750 6 T 780 6 T 810 6 T 840 6 T 870 6 T 900 6 T 930 6 T 960 6 T 990 6 T 1020 6 T 1050 6 T 1080 6 T 1110 6 T 1140 6 T 1170 6 T 1200 6" fill="none" stroke="#c2b49a" stroke-width="1.5"/></svg>
+<div class="wavy" aria-hidden="true"></div>
 <section id="about" class="about">
   <h2>About the shop</h2>
   <p>WorldInColours is a small shop of botanical prints — delicate watercolour flowers, houseplants, trees and vintage botanical illustrations, painted on warm cream.</p>
@@ -333,7 +333,7 @@
   <p class="about-note">Please note: this is a digital product — no physical item will be shipped. Colours may look slightly different on screen and in print. Checkout and delivery are handled securely by <a href="https://payhip.com/WorldInColours" target="_blank" rel="noopener">Payhip</a>.</p>
 </section>
 
-<svg class="wavy" viewBox="0 0 1200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6 Q 15 1 30 6 T 60 6 T 90 6 T 120 6 T 150 6 T 180 6 T 210 6 T 240 6 T 270 6 T 300 6 T 330 6 T 360 6 T 390 6 T 420 6 T 450 6 T 480 6 T 510 6 T 540 6 T 570 6 T 600 6 T 630 6 T 660 6 T 690 6 T 720 6 T 750 6 T 780 6 T 810 6 T 840 6 T 870 6 T 900 6 T 930 6 T 960 6 T 990 6 T 1020 6 T 1050 6 T 1080 6 T 1110 6 T 1140 6 T 1170 6 T 1200 6" fill="none" stroke="#c2b49a" stroke-width="1.5"/></svg>
+<div class="wavy" aria-hidden="true"></div>
 <footer class="site-footer">
   <img src="images/logo.jpg" alt="WorldInColours logo" width="56" height="56">
   <p><strong>WorldInColours</strong><br>Botanical prints — instant download digital art for your walls.</p>
