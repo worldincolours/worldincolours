@@ -1,0 +1,295 @@
+/* WorldInColours — static storefront, LEIF-inspired.
+   Cream background, letterspaced serif small caps, hand-drawn wavy rules,
+   generous whitespace. No frameworks; Google Fonts (Cormorant Garamond +
+   Jost) with system fallbacks. */
+:root {
+  --teal: #2f5d6b;
+  --teal-dark: #24474f;
+  --cream: #f7f3ec;
+  --paper: #fffdf8;
+  --ink: #2b2b26;
+  --muted: #6f6a5e;
+  --line: #e7dfd2;
+  --wave: #c2b49a;
+  --serif: 'Cormorant Garamond', Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  --sans: 'Jost', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Letterspaced labels use Jost (as in the LEIF-style preview) */
+.announce-main, .site-header nav a, .eyebrow, .btn, .section-label,
+.filter, .kind, .buy, .about h2, .feature h3, .site-footer strong,
+.footer-links { font-family: var(--sans); }
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: var(--teal); }
+
+/* Announcement bar */
+.announce {
+  background: #efe8db;
+  text-align: center;
+  padding: 0.7rem 1rem 0.65rem;
+}
+.announce-main {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.announce-sub {
+  margin: 0.3rem 0 0;
+  font-style: italic;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+/* Header — minimal, centred */
+.site-header {
+  text-align: center;
+  padding: 1.6rem 1.25rem 0;
+  background: var(--cream);
+}
+.brand {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.7rem;
+  text-decoration: none;
+  color: var(--ink);
+}
+.brand img { border-radius: 50%; border: 1px solid var(--line); }
+.brand span {
+  font-family: var(--serif);
+  font-size: 1.55rem;
+  letter-spacing: 0.35em;
+  margin-right: -0.35em;
+  text-transform: uppercase;
+  line-height: 1.2;
+}
+.site-header nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.8rem;
+  margin-top: 1.1rem;
+}
+.site-header nav a {
+  text-decoration: none;
+  color: var(--teal);
+  font-size: 0.78rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.site-header nav a:hover { text-decoration: underline; }
+
+/* Hand-drawn wavy rule */
+.wavy {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  height: 10px;
+  margin: 1.4rem auto 0;
+}
+
+/* Hero */
+.hero { background: var(--cream); }
+.hero-banner { width: 100%; height: auto; }
+.hero-text {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 2.6rem 1.25rem 2.9rem;
+  text-align: center;
+}
+.eyebrow {
+  margin: 0 0 1rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.hero-text h1 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(1.7rem, 4.2vw, 2.4rem);
+  line-height: 1.3;
+  margin: 0 0 0.7rem;
+  color: var(--ink);
+}
+.hero-text p { margin: 0.4rem 0; color: var(--muted); font-style: italic; }
+.hero-cta { margin-top: 1.5rem !important; font-style: normal !important; }
+.btn {
+  display: inline-block;
+  background: transparent;
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  text-decoration: none;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  padding: 0.85rem 1.8rem;
+  border-radius: 2px;
+}
+.btn:hover { background: var(--teal); color: #fff; }
+.hero-note { font-size: 0.95rem; font-style: italic; margin-left: 0.7rem; color: var(--muted); }
+
+/* Shop */
+main { max-width: 1200px; margin: 0 auto; padding: 2.6rem 1.25rem 3rem; }
+.section-label {
+  text-align: center;
+  font-size: 0.8rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 0 0 1.2rem;
+}
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem 0.9rem;
+  justify-content: center;
+  margin-bottom: 0.9rem;
+}
+.filter {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid transparent;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 0.82rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.35rem 0.15rem;
+  cursor: pointer;
+}
+.filter:hover { color: var(--teal); }
+.filter.active { color: var(--teal); border-bottom-color: var(--teal); }
+.filter .count { font-size: 0.75rem; opacity: 0.7; letter-spacing: normal; }
+.result-count { text-align: center; color: var(--muted); font-style: italic; font-size: 0.95rem; margin: 0 0 1.9rem; }
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 2.2rem 1.6rem;
+  align-items: start;
+}
+.card { background: transparent; }
+.card img { width: 100%; height: auto; background: #f0eadf; }
+.card:hover img { opacity: 0.93; }
+.card-body { padding: 0.9rem 0.1rem 0; text-align: center; display: flex; flex-direction: column; gap: 0.5rem; }
+.card-body h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 1.05rem;
+  line-height: 1.4;
+  margin: 0;
+  color: var(--ink);
+}
+.card-meta { display: flex; align-items: baseline; justify-content: center; gap: 0.6rem; }
+.price { font-size: 1.05rem; font-weight: 700; color: var(--teal-dark); }
+.kind {
+  font-size: 0.72rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.buy {
+  margin-top: 0.45rem;
+  display: block;
+  text-align: center;
+  background: transparent;
+  color: var(--teal);
+  border: 1px solid var(--teal);
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  padding: 0.7rem 0.8rem;
+  border-radius: 2px;
+}
+.buy:hover { background: var(--teal); color: #fff; }
+
+/* About — beige band, full width */
+.about {
+  max-width: none;
+  margin: 0 auto;
+  padding: 3rem 1.25rem 3.5rem;
+  text-align: center;
+  background: #efe8db;
+}
+.about > * { max-width: 840px; margin-left: auto; margin-right: auto; }
+.about h2 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 0 0 1rem;
+}
+.about > p { color: var(--muted); font-style: italic; max-width: 640px; margin: 0 auto 1.75rem; }
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem 2rem;
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+.feature { border-top: 1px solid var(--line); padding: 1.15rem 0.4rem 0; }
+.feature h3 {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  margin: 0 0 0.45rem;
+  color: var(--teal-dark);
+}
+.feature p { margin: 0; color: var(--muted); font-size: 0.95rem; font-style: normal; }
+.about-note { font-size: 0.9rem; font-style: italic; color: var(--muted); }
+
+/* Legal pages (Terms & Privacy) */
+.legal { max-width: 720px; margin: 0 auto; padding: 2.6rem 1.25rem 3rem; text-align: left; }
+.legal .eyebrow { text-align: center; }
+.legal h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(1.7rem, 4vw, 2.2rem); text-align: center; margin: 0 0 0.4rem; }
+.legal-updated { text-align: center; font-style: italic; color: var(--muted); margin: 0 0 2rem; }
+.legal h2 { font-family: var(--sans); font-weight: 500; font-size: 0.9rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--teal-dark); margin: 1.8rem 0 0.5rem; }
+.legal p { margin: 0.5rem 0; }
+.legal-back { margin-top: 2.2rem !important; text-align: center; }
+
+/* Footer */
+.site-footer {
+  background: var(--cream);
+  color: var(--muted);
+  text-align: center;
+  padding: 2.6rem 1.25rem 3rem;
+}
+.site-footer img { border-radius: 50%; margin: 0 auto 0.9rem; border: 1px solid var(--line); }
+.site-footer p { margin: 0.35rem 0; }
+.site-footer strong { font-weight: 400; letter-spacing: 0.28em; text-transform: uppercase; font-size: 0.95rem; color: var(--ink); }
+.footer-links { font-size: 0.78rem; letter-spacing: 0.2em; text-transform: uppercase; }
+.footer-links a { text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
+.copyright { font-size: 0.85rem; font-style: italic; }
+
+@media (max-width: 560px) {
+  body { font-size: 16px; }
+  .announce-main { font-size: 0.66rem; letter-spacing: 0.18em; }
+  .brand span { font-size: 1.25rem; letter-spacing: 0.26em; margin-right: -0.26em; }
+  .site-header nav { gap: 0.3rem 1.1rem; }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1.4rem 0.9rem; }
+  .hero-note { display: block; margin: 0.6rem 0 0; }
+  .features { gap: 1.5rem; }
+}
