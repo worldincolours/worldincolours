@@ -68,7 +68,7 @@ a { color: var(--teal-dark); }
 .announce::after {
   content: "";
   position: absolute;
-  left: 0; right: 0; bottom: -3px;
+  left: 0; right: 0; bottom: 0;
   height: 6px;
   background: var(--wave) repeat-x center / 140px 6px;
 }
