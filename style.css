@@ -201,7 +201,7 @@ a { color: var(--teal-dark); }
 }
 
 /* Shop */
-main { max-width: 1240px; margin: 0 auto; padding: 3.2rem clamp(1.25rem, 5vw, 4rem) 4rem; }
+main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4rem) 4rem; }
 .shop-title {
   font-family: var(--serif);
   font-style: italic;
@@ -209,8 +209,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 3.2rem clamp(1.25rem, 5vw, 4r
   font-size: clamp(2rem, 4vw, 2.6rem);
   color: var(--ink);
   text-align: center;
-  margin: 0 0 1.6rem;
-  padding-bottom: 1rem;
+  margin: 0 0 1.1rem;
+  padding-bottom: 0.8rem;
   background: var(--wave) no-repeat center bottom / 190px 6px;
 }
 .filters {
@@ -252,7 +252,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 3.2rem clamp(1.25rem, 5vw, 4r
   font-style: italic;
   font-size: 1.12rem;
   color: var(--muted);
-  margin: 0 0 2.6rem;
+  margin: 0 0 1.7rem;
 }
 
 .grid {
