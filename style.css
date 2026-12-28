@@ -42,13 +42,13 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; font-size: 18px; }
 body {
   margin: 0;
   background: var(--cream);
   color: var(--body);
   font-family: var(--sans);
-  font-size: 16px;
+  font-size: 1rem;
   font-weight: 400;
   line-height: 1.65;
 }
@@ -433,9 +433,11 @@ main { max-width: 1240px; margin: 0 auto; padding: 3.2rem clamp(1.25rem, 5vw, 4r
   .site-header { flex-direction: column; gap: 0.55rem; padding: 0.9rem 1rem 1.05rem; }
   .brand { font-size: 1.45rem; }
   .brand img { width: 40px; height: 40px; }
-  .site-header nav { justify-content: center; gap: 0.3rem 1.3rem; }
+  .site-header nav { justify-content: center; gap: 0.3rem 1rem; }
+  .site-header nav a { font-size: 0.68rem; }
+  .site-header nav a.nav-italic { font-size: 1rem; }
   .announce { padding: 1.05rem 0.6rem 1.25rem; }
-  .announce .a-line1 { font-size: clamp(0.62rem, 2.9vw, 0.78rem); letter-spacing: 0.14em; text-indent: 0.14em; }
+  .announce .a-line1 { font-size: clamp(0.56rem, 2.6vw, 0.78rem); letter-spacing: 0.14em; text-indent: 0.14em; }
   .announce .a-line2 { font-size: 0.92rem; letter-spacing: 0.08em; }
   .hero { padding-left: 0.9rem; padding-right: 0.9rem; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 2.4rem 1.1rem; }
