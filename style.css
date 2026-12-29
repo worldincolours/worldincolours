@@ -203,7 +203,7 @@ a { color: var(--teal-dark); }
 .hero-text {
   max-width: 760px;
   margin: 0 auto;
-  padding: 2.4rem 1.25rem 3rem;
+  padding: 2.4rem 1.25rem 1.2rem;
   text-align: center;
 }
 .hero-text h1 {
@@ -258,11 +258,11 @@ a { color: var(--teal-dark); }
    left to right (added 29 Dec 2026 at her say-so, replacing the tulip
    band's spot after the hero). */
 .photo-band { overflow: hidden; background: var(--beige); }
-.photo-band-track { display: flex; width: max-content; animation: photo-band-scroll 135s linear infinite; }
+.photo-band-track { display: flex; width: max-content; animation: photo-band-scroll 180s linear infinite; }
 .photo-band:hover .photo-band-track { animation-play-state: paused; }
 .photo-band-group { display: flex; flex: 0 0 auto; }
 .photo-band-item { flex: 0 0 auto; }
-.photo-band-item img { display: block; height: 300px; width: auto; }
+.photo-band-item img { display: block; height: 400px; width: auto; }
 @keyframes photo-band-scroll {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
@@ -270,6 +270,7 @@ a { color: var(--teal-dark); }
 
 /* Shop */
 main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4rem) 4rem; }
+main#shop, main#magazin { padding-top: 1.2rem; }
 .shop-title {
   font-family: var(--serif);
   font-style: italic;
@@ -518,9 +519,9 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
   .brand { font-size: 1.35rem; }
   .brand img { width: 40px; height: 40px; }
   .lang-switch { top: 0.35rem; right: 0.6rem; font-size: 0.7rem; }
-  .site-header nav { flex-basis: 100%; justify-content: center; gap: 0.25rem 0.55rem; }
-  .site-header nav a { font-size: 0.68rem; letter-spacing: 0.12em; }
-  .site-header nav a.nav-italic { font-size: 0.92rem; }
+  .site-header nav { flex-basis: 100%; justify-content: center; gap: 0.25rem 0.8rem; }
+  .site-header nav a { font-size: 0.8rem; letter-spacing: 0.22em; }
+  .site-header nav a.nav-italic { font-size: 1.1rem; letter-spacing: 0.08em; }
   .announce { padding: 1.9rem 0.6rem 1.25rem; }
   .announce .a-line1 { font-size: clamp(0.56rem, 2.6vw, 0.78rem); letter-spacing: 0.14em; text-indent: 0.14em; }
   .announce .a-line2 { font-size: 0.92rem; letter-spacing: 0.08em; }
@@ -534,7 +535,7 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
   .buy { letter-spacing: 0.16em; text-indent: 0.16em; font-size: 0.72rem; }
   .filters { gap: 0.2rem 1rem; }
   .filter { letter-spacing: 0.16em; font-size: 0.72rem; }
-  .photo-band-item img { height: 200px; }
+  .photo-band-item img { height: 260px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
