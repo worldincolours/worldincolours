@@ -258,11 +258,11 @@ a { color: var(--teal-dark); }
    left to right (added 29 Dec 2026 at her say-so, replacing the tulip
    band's spot after the hero). */
 .photo-band { overflow: hidden; background: var(--beige); }
-.photo-band-track { display: flex; width: max-content; animation: photo-band-scroll 90s linear infinite; }
+.photo-band-track { display: flex; width: max-content; animation: photo-band-scroll 135s linear infinite; }
 .photo-band:hover .photo-band-track { animation-play-state: paused; }
 .photo-band-group { display: flex; flex: 0 0 auto; }
 .photo-band-item { flex: 0 0 auto; }
-.photo-band-item img { display: block; height: 200px; width: auto; }
+.photo-band-item img { display: block; height: 300px; width: auto; }
 @keyframes photo-band-scroll {
   from { transform: translateX(-50%); }
   to { transform: translateX(0); }
@@ -329,6 +329,17 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
   gap: 3.2rem 2.2rem;
   align-items: start;
 }
+
+/* Shop groups (29 Dec 2026): each set on its own full-width row, its
+   3 singles below in 3 columns; the lone bouquet card centred, 2 columns
+   wide. Rows/groups with no visible card are hidden by script.js on filter. */
+.shop-groups { display: block; }
+.set-group { margin: 0 0 3.2rem; }
+.set-group:last-child { margin-bottom: 0; }
+.set-row { margin-bottom: 2.2rem; }
+.singles-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem; }
+.lone-single { display: flex; justify-content: center; }
+.lone-single .card { flex: 0 0 calc(66.666% - 0.733rem); }
 .card { display: flex; flex-direction: column; }
 .card img { width: 100%; height: auto; background: var(--beige); }
 .card-body {
@@ -515,11 +526,15 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
   .announce .a-line2 { font-size: 0.92rem; letter-spacing: 0.08em; }
   .hero { padding-left: 0; padding-right: 0; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 2.4rem 1.1rem; }
+  .set-group { margin-bottom: 2.4rem; }
+  .set-row { margin-bottom: 1.1rem; }
+  .singles-row { gap: 1.1rem; }
+  .lone-single .card { flex-basis: calc(66.666% - 0.367rem); }
   .card-body h3 { font-size: 1rem; }
   .buy { letter-spacing: 0.16em; text-indent: 0.16em; font-size: 0.72rem; }
   .filters { gap: 0.2rem 1rem; }
   .filter { letter-spacing: 0.16em; font-size: 0.72rem; }
-  .photo-band-item img { height: 140px; }
+  .photo-band-item img { height: 200px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -666,6 +681,9 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
 .card-body h3 a:hover { color: var(--teal-dark); text-decoration: underline; }
 .product-cover { margin: 0 0 1.6rem; }
 .product-cover img { width: 100%; height: auto; background: var(--beige); }
+/* Lifestyle photo as the 2nd photo on single pages (29 Dec 2026): full
+   column width like the cover, not the 520px article-figure cap. */
+.product-lifestyle .article-figure img { max-width: none; }
 .product-price { text-align: center; margin: 0.4rem 0 1.2rem !important; }
 .product-price .price { font-size: 1.3rem; }
 .product-buy { text-align: center; margin: 0 0 1.8rem !important; }

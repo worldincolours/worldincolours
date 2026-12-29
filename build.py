@@ -278,7 +278,7 @@ ARTICLES = [
 # Romanian pages live under /ro/: /ro/index.html, /ro/articole/<slug>.html,
 # /ro/produse/<slug>.html (same product slugs as English),
 # /ro/termeni.html, /ro/confidentialitate.html.
-CSS_VER = '21'
+CSS_VER = '23'
 
 ARTICLES_RO = [
     ('cum-sa-printezi-arta-digitala-acasa', '01-print-acasa-ro.md', '2026-12-29'),
@@ -970,11 +970,12 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
     else:
         detail_html = ''
     # Cozy boho lifestyle photo (29 Dec 2026, her say-so "Pe ambele — site și
-    # Payhip"): every single gets its lifestyle v2 image as a SECOND image
-    # on its product page, after "What you get", like the detail photo is
-    # the second image on Payhip. Sets are unchanged — their lifestyle
-    # photo is already the main cover. Image links to the Payhip page,
-    # like the article figures do.
+    # Payhip"): every single gets its lifestyle v2 image as the SECOND photo
+    # on its product page, immediately after the cover figure (29 Dec 2026,
+    # her words "Si pe site vreau poza 2 lifestyle"), before the price and
+    # Buy button — like the detail photo is the second image on Payhip. Sets
+    # are unchanged — their lifestyle photo is already the main cover. Image
+    # links to the Payhip page, like the article figures do.
     lifestyle_html = ''
     if kind == 'single':
         lf = 'lifestyle-%s-v2.jpg' % slug
@@ -1031,7 +1032,7 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
 <main class="article product">
   <p class="eyebrow">{KIND_LABEL}</p>
   <h1>{DISPLAY}</h1>
-  <figure class="product-cover"><img src="{REL}images/{CODE}.jpg" alt="{DISPLAY}" width="{IW}" height="{IH}"></figure>
+  <figure class="product-cover"><img src="{REL}images/{CODE}.jpg" alt="{DISPLAY}" width="{IW}" height="{IH}"></figure>{LIFESTYLE}
   <p class="product-price"><span class="price">{PRICE}</span><span class="kind">{KIND_LABEL}</span></p>
   <p class="product-buy"><a class="buy" href="{PAYHIP}" target="_blank" rel="noopener">{BUY_PAYHIP}</a></p>
   <p>{INTRO}</p>
@@ -1090,10 +1091,11 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
                 .replace('{BUY_PAYHIP}', s['buy_payhip'])
                 .replace('{INTRO}', _html.escape(intro))
                 .replace('{WYG}', wyg)
-                # Lifestyle goes right after the (currently empty) Detail
-                # block; folding it into the {DETAIL} line keeps set pages
-                # byte-identical instead of adding a blank line to them.
-                .replace('{DETAIL}', detail_html + lifestyle_html)
+                # {LIFESTYLE} is glued to the cover figure line above, so
+                # set pages (empty lifestyle) stay byte-identical instead
+                # of gaining a blank line.
+                .replace('{LIFESTYLE}', lifestyle_html)
+                .replace('{DETAIL}', detail_html)
                 .replace('{AI_NOTE}', s['ai_note'])
                 .replace('{RELATED}', related_html)
                 .replace('{BACK}', s['back_shop'])
@@ -1195,13 +1197,13 @@ def build_homepage(lang, articles):
     hero_alt = ('World in Colours — botanical watercolour banner'
                 if lang == 'en' else 'World in Colours — banner cu acuarelă botanică')
 
-    cards = []
-    for code, title, price, cat, kind, img_rel, fb in PRODUCTS:
+    def _card_html(p):
+        code, title, price, cat, kind, img_rel, fb = p
         title = title if lang == 'en' else RO_TITLES[code]
         esc = title.replace('&', '&amp;').replace('<', '&lt;').replace('"', '&quot;')
         iw, ih = Image.open(os.path.join(IMG, code + '.jpg')).size
         kind_label = KIND_LABEL[kind] if lang == 'en' else KIND_LABEL_RO[kind]
-        cards.append(
+        return (
             '      <article class="card" data-cat="{cat}">\n'
             '        <a class="card-link" href="{prod}/{slug}.html"><img src="{rel}images/{code}.jpg" alt="{esc}" loading="lazy" width="{iw}" height="{ih}"></a>\n'
             '        <div class="card-body">\n'
@@ -1215,6 +1217,36 @@ def build_homepage(lang, articles):
                                       price=price_str(price),
                                       kind_label=kind_label,
                                       view=s['view_print']))
+
+    # Shop layout (29 Dec 2026, her ask: "Marim seturile si le punem pe un
+    # rand" + "Si mai jos cele 3 singles"): each set on its own full-width
+    # row, its 3 singles directly below in 3 columns. PRODUCTS is ordered
+    # as set + 3 singles, repeated 12 times, then the lone bouquet single.
+    groups = []
+    i = 0
+    while i < len(PRODUCTS):
+        p = PRODUCTS[i]
+        if p[4] == 'set3':
+            assert i + 3 < len(PRODUCTS) and all(
+                PRODUCTS[i + j][4] == 'single' for j in (1, 2, 3)), \
+                'set %s not followed by exactly 3 singles' % p[0]
+            groups.append(
+                '    <section class="set-group">\n'
+                '      <div class="set-row">\n' + _card_html(p) + '\n      </div>\n'
+                '      <div class="singles-row">\n'
+                + '\n'.join(_card_html(q) for q in PRODUCTS[i + 1:i + 4])
+                + '\n      </div>\n'
+                '    </section>')
+            i += 4
+        else:
+            # Lone single with no set (Blush Peony Bouquet): one centered
+            # card, 2 columns wide, after the 12 groups.
+            groups.append(
+                '    <section class="set-group set-group-lone">\n'
+                '      <div class="lone-single">\n' + _card_html(p) + '\n      </div>\n'
+                '    </section>')
+            i += 1
+    cards = groups
     cats = CATEGORIES if lang == 'en' else CATEGORIES_RO
     filters = '\n'.join(
         '        <button class="filter{active}" data-filter="{key}">{label} <span class="count">{n}</span></button>'.format(
@@ -1348,7 +1380,7 @@ def build_homepage(lang, articles):
 {FILTERS}
   </div>
   <p class="result-count" id="result-count" data-all="{COUNT_ALL}" data-some="{COUNT_SOME}">{COUNT_TEXT}</p>
-  <div class="grid">
+  <div class="shop-groups">
 {CARDS}
   </div>
 </main>
