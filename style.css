@@ -340,6 +340,7 @@ main#shop, main#magazin { padding-top: 1.2rem; }
 .set-row { margin-bottom: 2.2rem; }
 .singles-row { display: block; margin-bottom: 2.2rem; }
 .singles-row:last-child { margin-bottom: 0; }
+.singles-row .card { max-width: 640px; margin: 0 auto; }
 .card { display: flex; flex-direction: column; }
 .card img { width: 100%; height: auto; background: var(--beige); }
 .card-body {

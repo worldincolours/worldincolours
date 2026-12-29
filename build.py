@@ -278,7 +278,7 @@ ARTICLES = [
 # Romanian pages live under /ro/: /ro/index.html, /ro/articole/<slug>.html,
 # /ro/produse/<slug>.html (same product slugs as English),
 # /ro/termeni.html, /ro/confidentialitate.html.
-CSS_VER = '24'
+CSS_VER = '25'
 
 ARTICLES_RO = [
     ('cum-sa-printezi-arta-digitala-acasa', '01-print-acasa-ro.md', '2026-12-29'),
