@@ -281,7 +281,72 @@ ARTICLES = [
 # Romanian pages live under /ro/: /ro/index.html, /ro/articole/<slug>.html,
 # /ro/produse/<slug>.html (same product slugs as English),
 # /ro/termeni.html, /ro/confidentialitate.html.
-CSS_VER = '28'
+CSS_VER = '29'
+
+# Google Analytics 4 (29 Dec 2026, her ask 23:16 EET) — property
+# "WorldInColours", Measurement ID G-09ZNMRHYMX, stream worldincolours.com.
+# Consent Mode v2: analytics + ads storage DENIED by default; the cookie
+# banner below grants analytics_storage only when the visitor accepts.
+GA_ID = 'G-09ZNMRHYMX'
+
+
+def ga_head_html():
+    return ('<!-- Google Analytics 4, Consent Mode v2 (denied by default) -->\n'
+            '<script>\n'
+            "window.dataLayer = window.dataLayer || [];\n"
+            "function gtag(){dataLayer.push(arguments);}\n"
+            "gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied'});\n"
+            '</script>\n'
+            '<script async src="https://www.googletagmanager.com/gtag/js?id=' + GA_ID + '"></script>\n'
+            '<script>\n'
+            "gtag('js', new Date());\n"
+            "gtag('config', '" + GA_ID + "');\n"
+            '</script>')
+
+
+COOKIE_TEXT = {
+    'en': ("We use cookies to understand how visitors use our site "
+           "(Google Analytics). You can accept or decline."),
+    'ro': ("Folosim cookie-uri ca s\u0103 \u00een\u021belegem cum folosesc vizitatorii "
+           "site-ul (Google Analytics). Po\u021bi accepta sau refuza."),
+}
+COOKIE_ACCEPT = {'en': 'Accept', 'ro': 'Accept'}
+COOKIE_DECLINE = {'en': 'Decline', 'ro': 'Refuz'}
+
+
+def cookie_banner_html(lang='en'):
+    return ('<div class="cookie-banner" id="cookie-banner" hidden>\n'
+            '  <p>' + COOKIE_TEXT[lang] + '</p>\n'
+            '  <div class="cookie-banner-buttons">\n'
+            '    <button type="button" class="cookie-accept">' + COOKIE_ACCEPT[lang] + '</button>\n'
+            '    <button type="button" class="cookie-decline">' + COOKIE_DECLINE[lang] + '</button>\n'
+            '  </div>\n'
+            '</div>\n'
+            '<script>\n'
+            '(function () {\n'
+            "  var banner = document.getElementById('cookie-banner');\n"
+            '  var choice = null;\n'
+            "  try { choice = localStorage.getItem('cookie-consent'); } catch (e) {}\n"
+            "  if (choice === 'granted') {\n"
+            "    gtag('consent', 'update', {'analytics_storage': 'granted'});\n"
+            "  } else if (choice === 'denied') {\n"
+            '    banner.hidden = true;\n'
+            '  } else {\n'
+            '    banner.hidden = false;\n'
+            '  }\n'
+            '  function save(value) {\n'
+            "    try { localStorage.setItem('cookie-consent', value); } catch (e) {}\n"
+            '    banner.hidden = true;\n'
+            '  }\n'
+            "  banner.querySelector('.cookie-accept').addEventListener('click', function () {\n"
+            "    gtag('consent', 'update', {'analytics_storage': 'granted'});\n"
+            "    save('granted');\n"
+            '  });\n'
+            "  banner.querySelector('.cookie-decline').addEventListener('click', function () {\n"
+            "    save('denied');\n"
+            '  });\n'
+            '})();\n'
+            '</script>')
 
 ARTICLES_RO = [
     ('cum-sa-printezi-arta-digitala-acasa', '01-print-acasa-ro.md', '2026-12-29'),
@@ -772,6 +837,7 @@ def article_page_html(a, all_articles, lang='en'):
     page = '''<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
+{GA_HEAD}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{SEO_TITLE}</title>
@@ -834,10 +900,13 @@ def article_page_html(a, all_articles, lang='en'):
   <div class="footer-wave" aria-hidden="true"></div>
   <p class="copyright">{COPYRIGHT}</p>
 </footer>
+{COOKIE_BANNER}
 </body>
 </html>
 '''
     return (page.replace('{LANG}', lang)
+                .replace('{GA_HEAD}', ga_head_html())
+                .replace('{COOKIE_BANNER}', cookie_banner_html(lang))
                 .replace('{REL}', rel)
                 .replace('{CSS_VER}', CSS_VER)
                 .replace('{SEO_TITLE}', _html.escape(seo_title, quote=True))
@@ -1005,6 +1074,7 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
     page = '''<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
+{GA_HEAD}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{SEO_TITLE}</title>
@@ -1072,10 +1142,14 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
   <div class="footer-wave" aria-hidden="true"></div>
   <p class="copyright">{COPYRIGHT}</p>
 </footer>
+<script src="{REL}script.js?v={CSS_VER}"></script>
+{COOKIE_BANNER}
 </body>
 </html>
 '''
     return (page.replace('{LANG}', lang)
+                .replace('{GA_HEAD}', ga_head_html())
+                .replace('{COOKIE_BANNER}', cookie_banner_html(lang))
                 .replace('{REL}', rel)
                 .replace('{CSS_VER}', CSS_VER)
                 .replace('{SEO_TITLE}', _html.escape(seo_title, quote=True))
@@ -1420,6 +1494,7 @@ def build_homepage(lang, articles):
     html = '''<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
+{GA_HEAD}
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{SEO_TITLE}</title>
@@ -1518,13 +1593,16 @@ def build_homepage(lang, articles):
   <div class="footer-wave" aria-hidden="true"></div>
   <p class="copyright">{COPYRIGHT}</p>
 </footer>
-<script src="{REL}script.js"></script>
+<script src="{REL}script.js?v={CSS_VER}"></script>
+{COOKIE_BANNER}
 </body>
 </html>
 '''
     en_url = 'https://worldincolours.com/'
     ro_url = 'https://worldincolours.com/ro/'
     html = (html.replace('{LANG}', lang)
+                .replace('{GA_HEAD}', ga_head_html())
+                .replace('{COOKIE_BANNER}', cookie_banner_html(lang))
                 .replace('{REL}', rel)
                 .replace('{CSS_VER}', CSS_VER)
                 .replace('{SEO_TITLE}', s['site_title'])
