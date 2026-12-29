@@ -50,7 +50,7 @@ body {
   font-family: var(--sans);
   font-size: 1rem;
   font-weight: 400;
-  line-height: 1.65;
+  line-height: 1.55;
 }
 img { max-width: 100%; display: block; }
 a { color: var(--teal-dark); }
@@ -148,6 +148,23 @@ a { color: var(--teal-dark); }
   text-transform: lowercase;
 }
 .site-header nav a:hover { color: var(--teal-dark); }
+
+/* Language switch (RO | EN) — top-right corner of the header, on every page.
+   The current language is plain text; the other one links to the same page
+   in the other language. */
+.lang-switch {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+.lang-switch a { color: var(--ink); text-decoration: none; }
+.lang-switch a:hover { color: var(--teal-dark); text-decoration: underline; }
+.lang-switch .lang-current { color: var(--teal-dark); font-weight: 600; }
 
 /* Hero */
 .hero { padding: clamp(1.5rem, 4vw, 3rem) 0 0; }
@@ -432,10 +449,12 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
 }
 
 @media (max-width: 720px) {
-  .site-header { flex-direction: column; gap: 0.55rem; padding: 0.9rem 0.6rem 1.05rem; }
+  /* Header: brand left + language switch top-right on the first row,
+     navigation centred on the second row. */
+  .site-header { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 0.55rem; padding: 0.9rem 0.6rem 1.05rem; }
   .brand { font-size: 1.45rem; }
   .brand img { width: 40px; height: 40px; }
-  .site-header nav { justify-content: center; gap: 0.25rem 0.55rem; }
+  .site-header nav { flex-basis: 100%; justify-content: center; gap: 0.25rem 0.55rem; }
   .site-header nav a { font-size: 0.68rem; letter-spacing: 0.12em; }
   .site-header nav a.nav-italic { font-size: 0.92rem; }
   .announce { padding: 1.05rem 0.6rem 1.25rem; }
@@ -489,6 +508,24 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
 .article-card h3 a:hover { color: var(--teal-dark); text-decoration: underline; }
 .article-card p { margin: 0; font-size: 0.98rem; color: var(--body); }
 
+/* Homepage articles: the extra 6 articles stay hidden until "See more". */
+.article-list[hidden] { display: none; }
+.articles-toggle {
+  margin-top: 2.2rem;
+  border: none;
+  background: var(--wave) no-repeat center bottom / 100% 6px;
+  font-family: var(--sans);
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  text-indent: 0.32em;
+  color: var(--ink);
+  padding: 0.35rem 0.2rem 0.85rem;
+  cursor: pointer;
+}
+.articles-toggle:hover { color: var(--teal-dark); background-image: var(--wave-teal); }
+
 /* Article pages */
 .article { max-width: 720px; margin: 0 auto; padding: 2.6rem 1.25rem 3rem; text-align: left; }
 .article .eyebrow {
@@ -531,6 +568,16 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
 }
 .article-figure { margin: 1.6rem 0; text-align: center; }
 .article-figure img { width: 100%; max-width: 520px; height: auto; border: 1px solid #eadfd2; }
+/* Caption line under an article image: link to the product page. */
+.article-figure-caption {
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 1.08rem;
+  color: var(--muted);
+  margin: -0.9rem 0 1.6rem !important;
+}
+.article-figure-caption a { color: var(--teal-dark); }
 .article-cta {
   background: var(--beige);
   background-image: var(--wave), var(--wave);
