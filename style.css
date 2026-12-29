@@ -247,6 +247,25 @@ a { color: var(--teal-dark); }
   background-repeat: repeat-x;
   background-position: center;
   opacity: 0.92;
+  animation: motif-scroll 30s linear infinite;
+}
+@keyframes motif-scroll {
+  from { background-position-x: 0; }
+  to { background-position-x: 152px; }
+}
+
+/* Photo marquee band — the 37 single lifestyle photos, scrolling slowly
+   left to right (added 29 Dec 2026 at her say-so, replacing the tulip
+   band's spot after the hero). */
+.photo-band { overflow: hidden; background: var(--beige); }
+.photo-band-track { display: flex; width: max-content; animation: photo-band-scroll 90s linear infinite; }
+.photo-band:hover .photo-band-track { animation-play-state: paused; }
+.photo-band-group { display: flex; flex: 0 0 auto; }
+.photo-band-item { flex: 0 0 auto; }
+.photo-band-item img { display: block; height: 200px; width: auto; }
+@keyframes photo-band-scroll {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
 }
 
 /* Shop */
@@ -500,11 +519,13 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
   .buy { letter-spacing: 0.16em; text-indent: 0.16em; font-size: 0.72rem; }
   .filters { gap: 0.2rem 1rem; }
   .filter { letter-spacing: 0.16em; font-size: 0.72rem; }
+  .photo-band-item img { height: 140px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .buy { transition: none; }
+  .motif-band, .photo-band-track { animation: none; }
 }
 
 /* Articles section on the homepage */

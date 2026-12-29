@@ -278,7 +278,7 @@ ARTICLES = [
 # Romanian pages live under /ro/: /ro/index.html, /ro/articole/<slug>.html,
 # /ro/produse/<slug>.html (same product slugs as English),
 # /ro/termeni.html, /ro/confidentialitate.html.
-CSS_VER = '20'
+CSS_VER = '21'
 
 ARTICLES_RO = [
     ('cum-sa-printezi-arta-digitala-acasa', '01-print-acasa-ro.md', '2026-12-29'),
@@ -1242,6 +1242,27 @@ def build_homepage(lang, articles):
                              ensure_ascii=False, indent=2)
                + '\n</script>')
 
+    # Photo marquee band: the 37 single lifestyle photos, duplicated once
+    # for a seamless loop (the second copy is hidden from assistive tech).
+    marquee_items = []
+    for code, title, price, cat, kind, img_rel, fb in PRODUCTS:
+        if kind != 'single':
+            continue
+        name = title if lang == 'en' else RO_TITLES[code]
+        esc = name.replace('&', '&amp;').replace('<', '&lt;').replace('"', '&quot;')
+        marquee_items.append(
+            '      <a class="photo-band-item" href="{prod}/{slug}.html">'
+            '<img src="{rel}images/banda/lifestyle-{slug}-v2-thumb.jpg" '
+            'alt="{esc}" loading="lazy" width="300" height="400"></a>'.format(
+                prod=prod_sub, slug=product_slug(code), rel=rel, esc=esc))
+    _items_html = '\n'.join(marquee_items)
+    photo_band = ('<div class="photo-band">\n'
+                  '  <div class="photo-band-track">\n'
+                  '    <div class="photo-band-group">\n' + _items_html + '\n    </div>\n'
+                  '    <div class="photo-band-group" aria-hidden="true">\n' + _items_html + '\n    </div>\n'
+                  '  </div>\n'
+                  '</div>')
+
     # Articles section: newest first; the 2 most recent visible, the other 6
     # behind a "See more" button that expands in place (no separate page).
     ordered = list(reversed(articles))
@@ -1319,7 +1340,7 @@ def build_homepage(lang, articles):
     <p class="hero-cta"><a class="btn" href="#{SEC_SHOP}">{HERO_CTA}</a> <span class="hero-note">{HERO_NOTE}</span></p>
   </div>
 </section>
-<div class="motif-band" aria-hidden="true"></div>
+{PHOTO_BAND}
 
 <main id="{SEC_SHOP}">
   <h2 class="shop-title">{SHOP_TITLE}</h2>
@@ -1331,6 +1352,8 @@ def build_homepage(lang, articles):
 {CARDS}
   </div>
 </main>
+
+<div class="motif-band" aria-hidden="true"></div>
 
 {ARTICLES_SECTION}
 
@@ -1404,6 +1427,7 @@ def build_homepage(lang, articles):
                 .replace('{COUNT_SOME}', s['showing_some'])
                 .replace('{COUNT_TEXT}', s['showing_all'].replace('{n}', str(len(PRODUCTS))))
                 .replace('{CARDS}', '\n'.join(cards))
+                .replace('{PHOTO_BAND}', photo_band)
                 .replace('{ARTICLES_SECTION}', articles_section)
                 .replace('{ABOUT_H2}', s['about_h2'])
                 .replace('{ABOUT_P}', s['about_p'])
