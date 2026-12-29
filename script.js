@@ -65,4 +65,52 @@
         : toggle.getAttribute('data-more');
     });
   }
+
+  // Swipeable photo carousels (homepage single cards + single product
+  // pages): 2 slides — cover + lifestyle photo. Touch swipe (horizontal,
+  // 30px threshold, only when the horizontal move beats the vertical one,
+  // so vertical page scrolling is untouched) or tap a dot. A real swipe
+  // also suppresses the link tap that would otherwise follow it.
+  document.querySelectorAll('.carousel').forEach(function (car) {
+    var track = car.querySelector('.carousel-track');
+    var dots = car.parentElement.querySelectorAll('.carousel-dots .dot');
+    var slides = track ? track.children.length : 0;
+    if (!track || slides < 2) return;
+    var index = 0;
+    var startX = 0, startY = 0, swiped = false;
+
+    function go(i) {
+      index = Math.max(0, Math.min(slides - 1, i));
+      track.style.transform = 'translateX(-' + index * 100 + '%)';
+      car.setAttribute('data-slide', String(index));
+      dots.forEach(function (d, j) {
+        d.classList.toggle('is-active', j === index);
+      });
+    }
+
+    dots.forEach(function (d) {
+      d.addEventListener('click', function () {
+        go(parseInt(d.getAttribute('data-slide'), 10) || 0);
+      });
+    });
+
+    car.addEventListener('touchstart', function (e) {
+      var t = e.changedTouches[0];
+      startX = t.clientX; startY = t.clientY; swiped = false;
+    }, { passive: true });
+
+    car.addEventListener('touchend', function (e) {
+      var t = e.changedTouches[0];
+      var dx = t.clientX - startX, dy = t.clientY - startY;
+      if (Math.abs(dx) > 30 && Math.abs(dx) > Math.abs(dy)) {
+        swiped = true;
+        go(index + (dx < 0 ? 1 : -1));
+        setTimeout(function () { swiped = false; }, 400);
+      }
+    }, { passive: true });
+
+    car.addEventListener('click', function (e) {
+      if (swiped) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
+  });
 })();

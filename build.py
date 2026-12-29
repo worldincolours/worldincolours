@@ -278,7 +278,7 @@ ARTICLES = [
 # Romanian pages live under /ro/: /ro/index.html, /ro/articole/<slug>.html,
 # /ro/produse/<slug>.html (same product slugs as English),
 # /ro/termeni.html, /ro/confidentialitate.html.
-CSS_VER = '27'
+CSS_VER = '28'
 
 ARTICLES_RO = [
     ('cum-sa-printezi-arta-digitala-acasa', '01-print-acasa-ro.md', '2026-12-29'),
@@ -969,24 +969,35 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
                        + '\n'.join(detail_figs) + '\n</div></section>')
     else:
         detail_html = ''
-    # Cozy boho lifestyle photo (29 Dec 2026, her say-so "Pe ambele — site și
-    # Payhip"): every single gets its lifestyle v2 image as the SECOND photo
-    # on its product page, immediately after the cover figure (29 Dec 2026,
-    # her words "Si pe site vreau poza 2 lifestyle"), before the price and
-    # Buy button — like the detail photo is the second image on Payhip. Sets
-    # are unchanged — their lifestyle photo is already the main cover. Image
-    # links to the Payhip page, like the article figures do.
-    lifestyle_html = ''
+    # Swipeable photo gallery (29 Dec 2026, her ask 20:46 EET "Si fa la fel
+    # si pe pagina de produs cu swipe"): singles get a 2-slide carousel —
+    # cover mockup + lifestyle v2 photo. The old separate "In your home"
+    # section is gone — its image moved into the gallery as slide 2 (it
+    # still links to the Payhip page, like before). Sets keep the single
+    # cover figure, unchanged.
+    photo = 'Photo' if lang == 'en' else 'Fotografia'
     if kind == 'single':
         lf = 'lifestyle-%s-v2.jpg' % slug
         lw, lh = Image.open(os.path.join(IMG, lf)).size
-        lifestyle_html = (
-            '<section class="product-lifestyle"><h2>{h2}</h2>\n'
-            '<figure class="article-figure"><a href="{payhip}" target="_blank" rel="noopener">'
-            '<img src="{rel}images/{fn}" alt="{alt}" loading="lazy" width="{w}" height="{h}"></a>'
-            '</figure></section>').format(
-                h2=s['in_your_home'], payhip=payhip, rel=rel, fn=lf,
-                alt=_html.escape(display + s['lifestyle_alt']), w=lw, h=lh)
+        gallery_html = (
+            '<div class="product-gallery">\n'
+            '  <div class="carousel" data-slide="0">\n'
+            '    <div class="carousel-track">\n'
+            '      <figure class="product-cover"><img src="{rel}images/{code}.jpg" alt="{display}" width="{iw}" height="{ih}"></figure>\n'
+            '      <figure class="product-cover"><a href="{payhip}" target="_blank" rel="noopener">'
+            '<img src="{rel}images/{fn}" alt="{alt}" loading="lazy" width="{w}" height="{h}"></a></figure>\n'
+            '    </div>\n'
+            '  </div>\n'
+            '  <div class="carousel-dots"><button type="button" class="dot is-active" data-slide="0" aria-label="{photo} 1"></button>'
+            '<button type="button" class="dot" data-slide="1" aria-label="{photo} 2"></button></div>\n'
+            '</div>').format(
+                rel=rel, code=code, display=_html.escape(display), iw=img_w, ih=img_h,
+                payhip=payhip, fn=lf, alt=_html.escape(display + s['lifestyle_alt']),
+                w=lw, h=lh, photo=photo)
+    else:
+        gallery_html = (
+            '<figure class="product-cover"><img src="{rel}images/{code}.jpg" alt="{display}" width="{iw}" height="{ih}"></figure>'
+            ).format(rel=rel, code=code, display=_html.escape(display), iw=img_w, ih=img_h)
     page = '''<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
@@ -1032,7 +1043,7 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
 <main class="article product">
   <p class="eyebrow">{KIND_LABEL}</p>
   <h1>{DISPLAY}</h1>
-  <figure class="product-cover"><img src="{REL}images/{CODE}.jpg" alt="{DISPLAY}" width="{IW}" height="{IH}"></figure>{LIFESTYLE}
+  {GALLERY}
   <p class="product-price"><span class="price">{PRICE}</span><span class="kind">{KIND_LABEL}</span></p>
   <p class="product-buy"><a class="buy" href="{PAYHIP}" target="_blank" rel="noopener">{BUY_PAYHIP}</a></p>
   <p>{INTRO}</p>
@@ -1083,18 +1094,14 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
                 .replace('{LANG_SWITCH}', lang_switch_html(other_url, lang))
                 .replace('{KIND_LABEL}', kind_label)
                 .replace('{DISPLAY}', _html.escape(display))
-                .replace('{CODE}', code)
-                .replace('{IW}', str(img_w))
-                .replace('{IH}', str(img_h))
                 .replace('{PRICE}', price_str(price))
                 .replace('{PAYHIP}', payhip)
                 .replace('{BUY_PAYHIP}', s['buy_payhip'])
                 .replace('{INTRO}', _html.escape(intro))
                 .replace('{WYG}', wyg)
-                # {LIFESTYLE} is glued to the cover figure line above, so
-                # set pages (empty lifestyle) stay byte-identical instead
-                # of gaining a blank line.
-                .replace('{LIFESTYLE}', lifestyle_html)
+                # {GALLERY} is the cover figure for sets, and the 2-slide
+                # carousel for singles (cover + lifestyle v2).
+                .replace('{GALLERY}', gallery_html)
                 .replace('{DETAIL}', detail_html)
                 .replace('{AI_NOTE}', s['ai_note'])
                 .replace('{RELATED}', related_html)
@@ -1203,16 +1210,45 @@ def build_homepage(lang, articles):
         esc = title.replace('&', '&amp;').replace('<', '&lt;').replace('"', '&quot;')
         iw, ih = Image.open(os.path.join(IMG, code + '.jpg')).size
         kind_label = KIND_LABEL[kind] if lang == 'en' else KIND_LABEL_RO[kind]
+        photo = 'Photo' if lang == 'en' else 'Fotografia'
+        if kind == 'single':
+            # Swipeable card (29 Dec 2026, her ask "Da, fă cardurile
+            # swipeable pe homepage"): 2 slides — cover mockup + lifestyle
+            # v2 photo. The 2nd image is lazy so the 37 extra ~500 KB
+            # photos don't weigh down the initial page load. Sets keep
+            # the single-image card (their lifestyle photo already sits
+            # beside them as the 4th card in the group).
+            slug = product_slug(code)
+            lf = 'lifestyle-%s-v2.jpg' % slug
+            lw, lh = Image.open(os.path.join(IMG, lf)).size
+            media = (
+                '        <div class="card-media">\n'
+                '          <div class="carousel" data-slide="0">\n'
+                '            <div class="carousel-track">\n'
+                '              <a class="card-link" href="{prod}/{slug}.html"><img src="{rel}images/{code}.jpg" alt="{esc}" loading="lazy" width="{iw}" height="{ih}"></a>\n'
+                '              <a class="card-link" href="{prod}/{slug}.html"><img src="{rel}images/{fn}" alt="{esc}{life_alt}" loading="lazy" width="{lw}" height="{lh}"></a>\n'
+                '            </div>\n'
+                '          </div>\n'
+                '          <div class="carousel-dots"><button type="button" class="dot is-active" data-slide="0" aria-label="{photo} 1"></button><button type="button" class="dot" data-slide="1" aria-label="{photo} 2"></button></div>\n'
+                '        </div>\n').format(
+                    prod=prod_sub, slug=slug, rel=rel, code=code, esc=esc,
+                    iw=iw, ih=ih, fn=lf, life_alt=s['lifestyle_alt'],
+                    lw=lw, lh=lh, photo=photo)
+        else:
+            media = (
+                '        <a class="card-link" href="{prod}/{slug}.html"><img src="{rel}images/{code}.jpg" alt="{esc}" loading="lazy" width="{iw}" height="{ih}"></a>\n'
+                ).format(prod=prod_sub, slug=product_slug(code), rel=rel,
+                         code=code, esc=esc, iw=iw, ih=ih)
         return (
             '      <article class="card" data-cat="{cat}">\n'
-            '        <a class="card-link" href="{prod}/{slug}.html"><img src="{rel}images/{code}.jpg" alt="{esc}" loading="lazy" width="{iw}" height="{ih}"></a>\n'
+            + media +
             '        <div class="card-body">\n'
             '          <h3><a href="{prod}/{slug}.html">{esc}</a></h3>\n'
             '          <div class="card-meta"><span class="price">{price}</span><span class="kind">{kind_label}</span></div>\n'
             '          <a class="buy" href="{prod}/{slug}.html">{view}</a>\n'
             '        </div>\n'
-            '      </article>'.format(cat=cat, code=code, esc=esc, iw=iw, ih=ih,
-                                      prod=prod_sub, rel=rel,
+            '      </article>'.format(cat=cat, esc=esc,
+                                      prod=prod_sub,
                                       slug=product_slug(code),
                                       price=price_str(price),
                                       kind_label=kind_label,
