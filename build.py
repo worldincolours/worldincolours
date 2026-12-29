@@ -278,7 +278,7 @@ ARTICLES = [
 # Romanian pages live under /ro/: /ro/index.html, /ro/articole/<slug>.html,
 # /ro/produse/<slug>.html (same product slugs as English),
 # /ro/termeni.html, /ro/confidentialitate.html.
-CSS_VER = '23'
+CSS_VER = '24'
 
 ARTICLES_RO = [
     ('cum-sa-printezi-arta-digitala-acasa', '01-print-acasa-ro.md', '2026-12-29'),
@@ -1219,9 +1219,11 @@ def build_homepage(lang, articles):
                                       view=s['view_print']))
 
     # Shop layout (29 Dec 2026, her ask: "Marim seturile si le punem pe un
-    # rand" + "Si mai jos cele 3 singles"): each set on its own full-width
-    # row, its 3 singles directly below in 3 columns. PRODUCTS is ordered
-    # as set + 3 singles, repeated 12 times, then the lone bouquet single.
+    # rand" + "Si mai jos cele 3 singles", then 29 Dec 19:29 EET:
+    # "Singles-urile le prefer pe un rand fiecare, unul sub altul"): each
+    # set on its own full-width row, its 3 singles each on their own
+    # full-width row below, stacked vertically. PRODUCTS is ordered as
+    # set + 3 singles, repeated 12 times, then the lone bouquet single.
     groups = []
     i = 0
     while i < len(PRODUCTS):
@@ -1233,17 +1235,17 @@ def build_homepage(lang, articles):
             groups.append(
                 '    <section class="set-group">\n'
                 '      <div class="set-row">\n' + _card_html(p) + '\n      </div>\n'
-                '      <div class="singles-row">\n'
-                + '\n'.join(_card_html(q) for q in PRODUCTS[i + 1:i + 4])
-                + '\n      </div>\n'
-                '    </section>')
+                + '\n'.join(
+                    '      <div class="singles-row">\n' + _card_html(q) + '\n      </div>'
+                    for q in PRODUCTS[i + 1:i + 4])
+                + '\n    </section>')
             i += 4
         else:
-            # Lone single with no set (Blush Peony Bouquet): one centered
-            # card, 2 columns wide, after the 12 groups.
+            # Lone single with no set (Blush Peony Bouquet): its own
+            # full-width row like the other singles, after the 12 groups.
             groups.append(
-                '    <section class="set-group set-group-lone">\n'
-                '      <div class="lone-single">\n' + _card_html(p) + '\n      </div>\n'
+                '    <section class="set-group">\n'
+                '      <div class="singles-row">\n' + _card_html(p) + '\n      </div>\n'
                 '    </section>')
             i += 1
     cards = groups

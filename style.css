@@ -338,9 +338,8 @@ main#shop, main#magazin { padding-top: 1.2rem; }
 .set-group { margin: 0 0 3.2rem; }
 .set-group:last-child { margin-bottom: 0; }
 .set-row { margin-bottom: 2.2rem; }
-.singles-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.2rem; }
-.lone-single { display: flex; justify-content: center; }
-.lone-single .card { flex: 0 0 calc(66.666% - 0.733rem); }
+.singles-row { display: block; margin-bottom: 2.2rem; }
+.singles-row:last-child { margin-bottom: 0; }
 .card { display: flex; flex-direction: column; }
 .card img { width: 100%; height: auto; background: var(--beige); }
 .card-body {
@@ -529,8 +528,7 @@ main#shop, main#magazin { padding-top: 1.2rem; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 2.4rem 1.1rem; }
   .set-group { margin-bottom: 2.4rem; }
   .set-row { margin-bottom: 1.1rem; }
-  .singles-row { gap: 1.1rem; }
-  .lone-single .card { flex-basis: calc(66.666% - 0.367rem); }
+  .singles-row { margin-bottom: 1.1rem; }
   .card-body h3 { font-size: 1rem; }
   .buy { letter-spacing: 0.16em; text-indent: 0.16em; font-size: 0.72rem; }
   .filters { gap: 0.2rem 1rem; }

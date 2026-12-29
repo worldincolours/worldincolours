@@ -32,8 +32,8 @@
         if (show) shown += 1;
       });
       // Collapse rows and groups left with no visible card, so a filter
-      // never leaves an empty set row, singles row or lone bouquet row.
-      document.querySelectorAll('.set-row, .singles-row, .lone-single').forEach(function (row) {
+      // never leaves an empty set row or singles row.
+      document.querySelectorAll('.set-row, .singles-row').forEach(function (row) {
         var rowVisible = false;
         row.querySelectorAll('.card').forEach(function (card) {
           if (card.style.display !== 'none') rowVisible = true;
@@ -42,7 +42,7 @@
       });
       document.querySelectorAll('.set-group').forEach(function (group) {
         var groupVisible = false;
-        group.querySelectorAll('.set-row, .singles-row, .lone-single').forEach(function (row) {
+        group.querySelectorAll('.set-row, .singles-row').forEach(function (row) {
           if (row.style.display !== 'none') groupVisible = true;
         });
         group.style.display = groupVisible ? '' : 'none';
