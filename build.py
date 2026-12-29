@@ -26,8 +26,8 @@ os.makedirs(IMG, exist_ok=True)
 #             vintage-sets, vintage-singles, christmas
 # kinds: set3, set6, single
 # NOTE (27 Dec 2026, 22:16 EET): the site shows ONLY the improved (premium
-# high-res) products for now — 48 premium products (12 sets + 36 singles =
-# 36 distinct artworks). The other products come back gradually as they are
+# high-res) products for now — 49 premium products (12 sets + 37 singles =
+# 37 distinct artworks). The other products come back gradually as they are
 # upgraded (Alexandra's decision).
 # 22:42 EET: Nativity (rT3hk) + Christmas Village (cnQdr) were also taken off
 # the site until they get the premium treatment too; the 'christmas' filter
@@ -40,6 +40,7 @@ os.makedirs(IMG, exist_ok=True)
 # Blue set added 28 Dec (Payhip update done + verified 11:37 EET; site 36 -> 40 products).
 # Ficus Benjamina set added 28 Dec 23:42 EET (Payhip publish approved, pending sign-in; site 40 -> 48 products with conifer).
 # Conifer set added 28 Dec 23:42 EET (Payhip publish approved 23:11 EET, pending sign-in).
+# Blush Peony Bouquet single (fPiqB) added 29 Dec 2026 (Payhip premium publish done 17:28 EET; site 48 -> 49 products). It is a lone single, not part of a set — see RELATED_EXTRA below for its "You may also like" row.
 # PRODUCTS is in live Payhip storefront order.
 # Category filters only filter; the grid order is this list's order.
 PRODUCTS = [
@@ -91,6 +92,7 @@ PRODUCTS = [
     ('PfA8g', 'Pine Watercolour Print — Evergreen Botanical Wall Art | Instant Download', 2.99, 'singles', 'single', 'set-conifere-nou/mockup-conifere-pin-rama-stejar.jpg', 'set-conifere/print-1-pin.jpg'),
     ('V21Rk', 'Spruce Watercolour Print — Evergreen Botanical Wall Art | Instant Download', 2.99, 'singles', 'single', 'set-conifere-nou/mockup-conifere-molid-rama-stejar.jpg', 'set-conifere/print-2-molid.jpg'),
     ('2hq0n', 'Cedar Watercolour Print — Evergreen Botanical Wall Art | Instant Download', 2.99, 'singles', 'single', 'set-conifere-nou/mockup-conifere-cedru-rama-stejar.jpg', 'set-conifere-nou/cedru-vB2a-teal-moderat.jpg'),
+    ('fPiqB', 'Blush Peony Bouquet Watercolour Print — Romantic Botanical Wall Art | Instant Download', 2.99, 'singles', 'single', 'buchet-bujori-nou/mockup-buchet-bujori-rama-stejar.jpg', 'buchet-bujori-nou/formate/buchet-bujori-3x4.jpg'),
 ]
 # ---- Product pages (29 Dec 2026) ----
 # Explicit slugs per Payhip code: short, lowercase, hyphenated, unique.
@@ -144,6 +146,7 @@ SLUGS = {
     'PfA8g': 'pine',
     'V21Rk': 'spruce',
     '2hq0n': 'cedar',
+    'fPiqB': 'blush-peony-bouquet',
 }
 
 
@@ -342,6 +345,7 @@ RO_TITLES = {
     'PfA8g': 'Pin — Print botanic acuarelă cu conifere | Descărcare instant',
     'V21Rk': 'Molid — Print botanic acuarelă cu conifere | Descărcare instant',
     '2hq0n': 'Cedru — Print botanic acuarelă cu conifere | Descărcare instant',
+    'fPiqB': 'Buchet de bujori roz pal — Print botanic acuarelă romantic | Descărcare instant',
 }
 
 CATEGORIES_RO = [
@@ -369,7 +373,7 @@ STR = {
     'announce2': 'No shipping, no waiting',
     'nav_shop': 'Shop', 'nav_about': 'About', 'nav_payhip': 'Payhip store', 'nav_pinterest': 'Pinterest',
     'hero_h1': 'Botanical prints &mdash; <em>instant download</em> digital art for your walls.',
-    'hero_p': '36 premium watercolour botanical artworks, remade at high resolution. Buy once, download instantly, print at home.',
+    'hero_p': '37 premium watercolour botanical artworks, remade at high resolution. Buy once, download instantly, print at home.',
     'hero_cta': 'Shop the collection',
     'hero_note': 'from $2.99 &middot; no shipping, no waiting',
     'shop_title': 'The collection',
@@ -416,7 +420,7 @@ STR = {
     'announce2': 'Fără livrare, fără așteptare',
     'nav_shop': 'Magazin', 'nav_about': 'Despre', 'nav_payhip': 'Magazin Payhip', 'nav_pinterest': 'Pinterest',
     'hero_h1': 'Printuri botanice — artă digitală cu <em>descărcare instant</em> pentru pereții tăi.',
-    'hero_p': '36 de opere botanice acuarelă premium, refăcute la rezoluție mare. Cumperi o dată, descarci instant, printezi acasă.',
+    'hero_p': '37 de opere botanice acuarelă premium, refăcute la rezoluție mare. Cumperi o dată, descarci instant, printezi acasă.',
     'hero_cta': 'Vezi colecția',
     'hero_note': 'de la $2.99 &middot; fără livrare, fără așteptare',
     'shop_title': 'Colecția',
@@ -1078,6 +1082,15 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
                 .replace('{COPYRIGHT}', s['copyright']))
 
 
+# Explicit "You may also like" products for lone products that do not belong
+# to a full group of 4 (set + 3 singles). The bouquet is a peony print, so
+# it links to the Magnolia–Peony–Orchid set's singles. Future lone products
+# (e.g. Nativity / Christmas Village when they come back) get an entry here.
+RELATED_EXTRA = {
+    'fPiqB': ['5MWd8', 'm6hsU', 'DrRm3'],
+}
+
+
 def build_product_pages():
     """One page per product, in both languages; products are in groups of 4
     (set + 3 singles), so 'You may also like' is the other 3 of the group."""
@@ -1087,6 +1100,9 @@ def build_product_pages():
         for i, (code, title, price, cat, kind, img_rel, fb) in enumerate(PRODUCTS):
             group = PRODUCTS[(i // 4) * 4:(i // 4) * 4 + 4]
             related = [p for p in group if p[0] != code]
+            for extra in RELATED_EXTRA.get(code, []):
+                if extra not in [p[0] for p in related]:
+                    related.append(next(p for p in PRODUCTS if p[0] == extra))
             details = []
             d_list = DETAILS.get(code, [])
             for j, (d_src, d_cap) in enumerate(d_list):
@@ -1105,8 +1121,8 @@ def build_product_pages():
 
 
 def build_sitemap(articles_en, articles_ro):
-    """Regenerate sitemap.xml: homepage + 48 product pages + articles +
-    terms + privacy, in both languages (118 URLs)."""
+    """Regenerate sitemap.xml: homepage + 49 product pages + articles +
+    terms + privacy, in both languages (120 URLs)."""
     today = '2026-12-29'
     urls = [('https://worldincolours.com/', today, 'weekly', '1.0')]
     for code, _t, _p, _c, _k, _i, _f in PRODUCTS:
@@ -1390,11 +1406,11 @@ def build_homepage(lang, articles):
 
 
 def main():
-    assert len(PRODUCTS) == 48, 'product count is %d, expected 48' % len(PRODUCTS)
+    assert len(PRODUCTS) == 49, 'product count is %d, expected 49' % len(PRODUCTS)
     codes = [p[0] for p in PRODUCTS]
-    assert len(set(codes)) == 48, 'duplicate payhip codes!'
+    assert len(set(codes)) == 49, 'duplicate payhip codes!'
     assert set(SLUGS) == set(codes), 'SLUGS keys do not match product codes!'
-    assert len(set(SLUGS.values())) == 48, 'duplicate product slugs!'
+    assert len(set(SLUGS.values())) == 49, 'duplicate product slugs!'
 
     missing = []
     used_fallback = []
