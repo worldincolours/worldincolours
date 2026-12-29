@@ -410,6 +410,8 @@ STR = {
     'buy_payhip': 'Buy on Payhip',
     'ai_note': 'Please note: these images are AI-generated digital artworks.',
     'you_may_like': 'You may also like',
+    'in_your_home': 'In your home',
+    'lifestyle_alt': ' in a styled room',
 },
 'ro': {
     'lang': 'ro', 'og_locale': 'ro_RO',
@@ -457,6 +459,8 @@ STR = {
     'buy_payhip': 'Cumpără pe Payhip',
     'ai_note': 'Vă rugăm să rețineți: aceste imagini sunt opere de artă digitale generate cu AI.',
     'you_may_like': 'Ți-ar mai putea plăcea',
+    'in_your_home': 'În casa ta',
+    'lifestyle_alt': ' într-o cameră amenajată',
 },
 }
 
@@ -965,6 +969,23 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
                        + '\n'.join(detail_figs) + '\n</div></section>')
     else:
         detail_html = ''
+    # Cozy boho lifestyle photo (29 Dec 2026, her say-so "Pe ambele — site și
+    # Payhip"): every single gets its lifestyle v2 image as a SECOND image
+    # on its product page, after "What you get", like the detail photo is
+    # the second image on Payhip. Sets are unchanged — their lifestyle
+    # photo is already the main cover. Image links to the Payhip page,
+    # like the article figures do.
+    lifestyle_html = ''
+    if kind == 'single':
+        lf = 'lifestyle-%s-v2.jpg' % slug
+        lw, lh = Image.open(os.path.join(IMG, lf)).size
+        lifestyle_html = (
+            '<section class="product-lifestyle"><h2>{h2}</h2>\n'
+            '<figure class="article-figure"><a href="{payhip}" target="_blank" rel="noopener">'
+            '<img src="{rel}images/{fn}" alt="{alt}" loading="lazy" width="{w}" height="{h}"></a>'
+            '</figure></section>').format(
+                h2=s['in_your_home'], payhip=payhip, rel=rel, fn=lf,
+                alt=_html.escape(display + s['lifestyle_alt']), w=lw, h=lh)
     page = '''<!DOCTYPE html>
 <html lang="{LANG}">
 <head>
@@ -1069,7 +1090,10 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
                 .replace('{BUY_PAYHIP}', s['buy_payhip'])
                 .replace('{INTRO}', _html.escape(intro))
                 .replace('{WYG}', wyg)
-                .replace('{DETAIL}', detail_html)
+                # Lifestyle goes right after the (currently empty) Detail
+                # block; folding it into the {DETAIL} line keeps set pages
+                # byte-identical instead of adding a blank line to them.
+                .replace('{DETAIL}', detail_html + lifestyle_html)
                 .replace('{AI_NOTE}', s['ai_note'])
                 .replace('{RELATED}', related_html)
                 .replace('{BACK}', s['back_shop'])
