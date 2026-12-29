@@ -149,10 +149,13 @@ a { color: var(--teal-dark); }
 }
 .site-header nav a:hover { color: var(--teal-dark); }
 
-/* Language switch (RO | EN) — top-right corner of the header, on every page.
-   The current language is plain text; the other one links to the same page
-   in the other language. */
+/* Language switch (RO | EN) — top-right corner of the announcement bar,
+   above the wavy line, on every page. The current language is plain text;
+   the other one links to the same page in the other language. */
 .lang-switch {
+  position: absolute;
+  top: 0.4rem;
+  right: 1.25rem;
   display: flex;
   align-items: center;
   gap: 0.35rem;
@@ -449,18 +452,17 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
 }
 
 @media (max-width: 720px) {
-  /* Header: brand left + language switch top-right on the first row,
-     navigation centred on the second row. The switch is absolutely
-     positioned: in the normal flex flow it wrapped below the nav on
-     phones (it comes after <nav> in the markup), landing bottom-left. */
+  /* Header: brand left on the first row, navigation centred on the
+     second row. The language switch lives in the announcement bar,
+     top-right corner above the wavy line. */
   .site-header { flex-direction: row; flex-wrap: wrap; justify-content: space-between; gap: 0.55rem; padding: 0.9rem 0.6rem 1.05rem; }
   .brand { font-size: 1.35rem; }
   .brand img { width: 40px; height: 40px; }
-  .lang-switch { position: absolute; top: 0.6rem; right: 0.6rem; }
+  .lang-switch { top: 0.35rem; right: 0.6rem; font-size: 0.7rem; }
   .site-header nav { flex-basis: 100%; justify-content: center; gap: 0.25rem 0.55rem; }
   .site-header nav a { font-size: 0.68rem; letter-spacing: 0.12em; }
   .site-header nav a.nav-italic { font-size: 0.92rem; }
-  .announce { padding: 1.05rem 0.6rem 1.25rem; }
+  .announce { padding: 1.5rem 0.6rem 1.25rem; }
   .announce .a-line1 { font-size: clamp(0.56rem, 2.6vw, 0.78rem); letter-spacing: 0.14em; text-indent: 0.14em; }
   .announce .a-line2 { font-size: 0.92rem; letter-spacing: 0.08em; }
   .hero { padding-left: 0; padding-right: 0; }

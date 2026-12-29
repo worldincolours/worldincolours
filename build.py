@@ -275,7 +275,7 @@ ARTICLES = [
 # Romanian pages live under /ro/: /ro/index.html, /ro/articole/<slug>.html,
 # /ro/produse/<slug>.html (same product slugs as English),
 # /ro/termeni.html, /ro/confidentialitate.html.
-CSS_VER = '17'
+CSS_VER = '18'
 
 ARTICLES_RO = [
     ('cum-sa-printezi-arta-digitala-acasa', '01-print-acasa-ro.md', '2026-12-29'),
@@ -784,6 +784,7 @@ def article_page_html(a, all_articles, lang='en'):
 <div class="announce">
   <p class="a-line1">{A1}</p>
   <p class="a-line2">{A2}</p>
+  {LANG_SWITCH}
 </div>
 <header class="site-header">
   <a class="brand" href="{HOME}">
@@ -796,7 +797,6 @@ def article_page_html(a, all_articles, lang='en'):
     <a href="https://payhip.com/WorldInColours" target="_blank" rel="noopener">{NAV_PAYHIP}</a>
     <a href="https://www.pinterest.com/worldincoloursro/" target="_blank" rel="noopener" class="nav-italic">{NAV_PINTEREST}</a>
   </nav>
-  {LANG_SWITCH}
 </header>
 
 <main class="article">
@@ -988,6 +988,7 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
 <div class="announce">
   <p class="a-line1">{A1}</p>
   <p class="a-line2">{A2}</p>
+  {LANG_SWITCH}
 </div>
 <header class="site-header">
   <a class="brand" href="{HOME}">
@@ -1000,7 +1001,6 @@ def product_page_html(code, title, price, kind, related, img_w, img_h, details=(
     <a href="https://payhip.com/WorldInColours" target="_blank" rel="noopener">{NAV_PAYHIP}</a>
     <a href="https://www.pinterest.com/worldincoloursro/" target="_blank" rel="noopener" class="nav-italic">{NAV_PINTEREST}</a>
   </nav>
-  {LANG_SWITCH}
 </header>
 
 <main class="article product">
@@ -1256,6 +1256,7 @@ def build_homepage(lang, articles):
 <div class="announce">
   <p class="a-line1">{A1}</p>
   <p class="a-line2">{A2}</p>
+  {LANG_SWITCH}
 </div>
 <header class="site-header">
   <a class="brand" href="#">
@@ -1268,7 +1269,6 @@ def build_homepage(lang, articles):
     <a href="https://payhip.com/WorldInColours" target="_blank" rel="noopener">{NAV_PAYHIP}</a>
     <a href="https://www.pinterest.com/worldincoloursro/" target="_blank" rel="noopener" class="nav-italic">{NAV_PINTEREST}</a>
   </nav>
-  {LANG_SWITCH}
 </header>
 
 <section class="hero">
