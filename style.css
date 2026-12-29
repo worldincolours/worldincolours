@@ -529,6 +529,8 @@ main { max-width: 1240px; margin: 0 auto; padding: 2.2rem clamp(1.25rem, 5vw, 4r
   color: var(--muted);
   margin-top: 2rem !important;
 }
+.article-figure { margin: 1.6rem 0; text-align: center; }
+.article-figure img { width: 100%; max-width: 520px; height: auto; border: 1px solid #eadfd2; }
 .article-cta {
   background: var(--beige);
   background-image: var(--wave), var(--wave);
