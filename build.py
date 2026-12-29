@@ -278,7 +278,7 @@ ARTICLES = [
 # Romanian pages live under /ro/: /ro/index.html, /ro/articole/<slug>.html,
 # /ro/produse/<slug>.html (same product slugs as English),
 # /ro/termeni.html, /ro/confidentialitate.html.
-CSS_VER = '26'
+CSS_VER = '27'
 
 ARTICLES_RO = [
     ('cum-sa-printezi-arta-digitala-acasa', '01-print-acasa-ro.md', '2026-12-29'),
@@ -1218,13 +1218,41 @@ def build_homepage(lang, articles):
                                       kind_label=kind_label,
                                       view=s['view_print']))
 
-    # Shop layout (29 Dec 2026: sets on their own full-width row, then
-    # 29 Dec 19:48 EET, her ask: "2 pe rand si a treia la mijloc"): each
-    # set on its own full-width row, its 3 singles in one row below —
-    # 2 side by side + the 3rd centred underneath (1 per row on mobile).
-    # PRODUCTS is ordered as set + 3 singles, repeated 12 times, then
-    # the lone bouquet single.
+    def _lifestyle_card_html(p, img_file):
+        """A card showing the set's (or bouquet's) lifestyle photo, with the
+        same title / price / kind label / data-cat / product-page link as
+        the product's own card — it is a second view of the same product,
+        not a new product."""
+        code, title, price, cat, kind, img_rel, fb = p
+        title = title if lang == 'en' else RO_TITLES[code]
+        esc = title.replace('&', '&amp;').replace('<', '&lt;').replace('"', '&quot;')
+        iw, ih = Image.open(os.path.join(IMG, img_file)).size
+        kind_label = KIND_LABEL[kind] if lang == 'en' else KIND_LABEL_RO[kind]
+        return (
+            '      <article class="card" data-cat="{cat}">\n'
+            '        <a class="card-link" href="{prod}/{slug}.html"><img src="{rel}images/{img}" alt="{esc}" loading="lazy" width="{iw}" height="{ih}"></a>\n'
+            '        <div class="card-body">\n'
+            '          <h3><a href="{prod}/{slug}.html">{esc}</a></h3>\n'
+            '          <div class="card-meta"><span class="price">{price}</span><span class="kind">{kind_label}</span></div>\n'
+            '          <a class="buy" href="{prod}/{slug}.html">{view}</a>\n'
+            '        </div>\n'
+            '      </article>'.format(cat=cat, img=img_file, esc=esc, iw=iw, ih=ih,
+                                      prod=prod_sub, rel=rel,
+                                      slug=product_slug(code),
+                                      price=price_str(price),
+                                      kind_label=kind_label,
+                                      view=s['view_print']))
+
+    # Shop layout (29 Dec 2026, her ask 20:09 EET: the same 2+1
+    # arrangement on mobile too — 2 columns on the phone as well):
+    # each set on its own full-width row, then ONE singles row with
+    # 4 cards — the set's 3 singles + the set's portrait lifestyle
+    # photo (all 3 prints in a room) — which fills the gap beside the
+    # 3rd single. No more centred 3rd card. The lone bouquet gets its
+    # lifestyle v2 photo beside it. PRODUCTS is ordered as set + 3
+    # singles, repeated 12 times, then the lone bouquet single.
     groups = []
+    card_cats = []  # data-cat of every card rendered (filters count cards)
     i = 0
     while i < len(PRODUCTS):
         p = PRODUCTS[i]
@@ -1232,28 +1260,44 @@ def build_homepage(lang, articles):
             assert i + 3 < len(PRODUCTS) and all(
                 PRODUCTS[i + j][4] == 'single' for j in (1, 2, 3)), \
                 'set %s not followed by exactly 3 singles' % p[0]
+            singles = PRODUCTS[i + 1:i + 4]
+            life_file = 'lifestyle-%s-portret.jpg' % product_slug(p[0])
             groups.append(
                 '    <section class="set-group">\n'
                 '      <div class="set-row">\n' + _card_html(p) + '\n      </div>\n'
                 '      <div class="singles-row">\n'
-                + '\n'.join(_card_html(q) for q in PRODUCTS[i + 1:i + 4])
+                + '\n'.join(_card_html(q) for q in singles)
+                + '\n' + _lifestyle_card_html(p, life_file)
                 + '\n      </div>\n'
                 '    </section>')
+            card_cats += [p[3]] + [q[3] for q in singles] + [p[3]]
             i += 4
         else:
-            # Lone single with no set (Blush Peony Bouquet): its own
-            # full-width row like the other singles, after the 12 groups.
+            # Lone single with no set (Blush Peony Bouquet): one singles
+            # row with the bouquet + its lifestyle v2 photo beside it.
             groups.append(
                 '    <section class="set-group">\n'
-                '      <div class="singles-row">\n' + _card_html(p) + '\n      </div>\n'
+                '      <div class="singles-row">\n' + _card_html(p)
+                + '\n' + _lifestyle_card_html(p, 'lifestyle-blush-peony-bouquet-v2.jpg')
+                + '\n      </div>\n'
                 '    </section>')
+            card_cats += [p[3], p[3]]
             i += 1
+    # 49 products + 12 set lifestyle cards + 1 bouquet lifestyle card.
+    # Flower singles is 29, not 28: the bouquet's lifestyle card carries
+    # the bouquet's data-cat ('singles'), like the set cards carry the
+    # set's data-cat.
+    assert len(card_cats) == 62, 'card count is %d, expected 62' % len(card_cats)
+    assert card_cats.count('sets') == 18, 'sets cards: %d' % card_cats.count('sets')
+    assert card_cats.count('singles') == 29, 'singles cards: %d' % card_cats.count('singles')
+    assert card_cats.count('tropical-sets') == 6, 'tropical-sets cards: %d' % card_cats.count('tropical-sets')
+    assert card_cats.count('tropical-singles') == 9, 'tropical-singles cards: %d' % card_cats.count('tropical-singles')
     cards = groups
     cats = CATEGORIES if lang == 'en' else CATEGORIES_RO
     filters = '\n'.join(
         '        <button class="filter{active}" data-filter="{key}">{label} <span class="count">{n}</span></button>'.format(
             active=' active' if key == 'all' else '', key=key, label=label,
-            n=len(PRODUCTS) if key == 'all' else sum(1 for p in PRODUCTS if p[3] == key))
+            n=len(card_cats) if key == 'all' else card_cats.count(key))
         for key, label in cats
         if key == 'all' or any(p[3] == key for p in PRODUCTS))
 
@@ -1459,7 +1503,7 @@ def build_homepage(lang, articles):
                 .replace('{FILTERS}', filters)
                 .replace('{COUNT_ALL}', s['showing_all'])
                 .replace('{COUNT_SOME}', s['showing_some'])
-                .replace('{COUNT_TEXT}', s['showing_all'].replace('{n}', str(len(PRODUCTS))))
+                .replace('{COUNT_TEXT}', s['showing_all'].replace('{n}', str(len(card_cats))))
                 .replace('{CARDS}', '\n'.join(cards))
                 .replace('{PHOTO_BAND}', photo_band)
                 .replace('{ARTICLES_SECTION}', articles_section)

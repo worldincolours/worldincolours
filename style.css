@@ -331,9 +331,11 @@ main#shop, main#magazin { padding-top: 1.2rem; }
   align-items: start;
 }
 
-/* Shop groups (29 Dec 2026): each set on its own full-width row, its
-   3 singles below — 2 side by side + the 3rd centred underneath
-   (1 per row on mobile); the lone bouquet card centred, 640px wide.
+/* Shop groups (29 Dec 2026): each set on its own full-width row, then
+   ONE singles row with 4 cards — the set's 3 singles + the set's
+   portrait lifestyle photo, which fills the gap beside the 3rd single;
+   the same 2-column grid on desktop and on mobile (her ask 20:09 EET).
+   The lone bouquet gets its lifestyle photo beside it.
    Rows/groups with no visible card are hidden by script.js on filter. */
 .shop-groups { display: block; }
 .set-group { margin: 0 0 3.2rem; }
@@ -342,13 +344,6 @@ main#shop, main#magazin { padding-top: 1.2rem; }
 .singles-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2.2rem; margin-bottom: 2.2rem; }
 .singles-row:last-child { margin-bottom: 0; }
 .singles-row .card { max-width: 640px; margin: 0 auto; }
-.singles-row .card:nth-child(3),
-.singles-row .card:only-child {
-  grid-column: 1 / -1;
-  width: 100%;
-  max-width: 640px;
-  margin: 0 auto;
-}
 .card { display: flex; flex-direction: column; }
 .card img { width: 100%; height: auto; background: var(--beige); }
 .card-body {
@@ -537,7 +532,7 @@ main#shop, main#magazin { padding-top: 1.2rem; }
   .grid { grid-template-columns: repeat(auto-fill, minmax(158px, 1fr)); gap: 2.4rem 1.1rem; }
   .set-group { margin-bottom: 2.4rem; }
   .set-row { margin-bottom: 1.1rem; }
-  .singles-row { grid-template-columns: 1fr; gap: 1.1rem 0; margin-bottom: 1.1rem; }
+  .singles-row { gap: 1.1rem; margin-bottom: 1.1rem; }
   .card-body h3 { font-size: 1rem; }
   .buy { letter-spacing: 0.16em; text-indent: 0.16em; font-size: 0.72rem; }
   .filters { gap: 0.2rem 1rem; }
