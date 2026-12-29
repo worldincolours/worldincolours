@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="ro">
 <head>
+<!-- Google Analytics 4, Consent Mode v2 (denied by default) -->
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('consent', 'default', {'analytics_storage': 'denied', 'ad_storage': 'denied'});
+</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-09ZNMRHYMX"></script>
+<script>
+gtag('js', new Date());
+gtag('config', 'G-09ZNMRHYMX');
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hortensie albastră — Buchet floral pe crem | WorldInColours</title>
@@ -10,7 +21,7 @@
 <link rel="preload" href="../../fonts/cormorant-garamond.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/cormorant-garamond-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../../fonts/jost.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="../../style.css?v=28">
+<link rel="stylesheet" href="../../style.css?v=29">
 <link rel="canonical" href="https://worldincolours.com/ro/produse/blue-hydrangea.html">
 <link rel="alternate" hreflang="en" href="https://worldincolours.com/products/blue-hydrangea.html">
 <link rel="alternate" hreflang="ro" href="https://worldincolours.com/ro/produse/blue-hydrangea.html">
@@ -124,6 +135,38 @@
   <div class="footer-wave" aria-hidden="true"></div>
   <p class="copyright">© 2026 WorldInColours. Toate printurile sunt modele originale — doar pentru uz personal.</p>
 </footer>
-<script src="../../script.js?v=28"></script>
+<script src="../../script.js?v=29"></script>
+<div class="cookie-banner" id="cookie-banner" hidden>
+  <p>Folosim cookie-uri ca să înțelegem cum folosesc vizitatorii site-ul (Google Analytics). Poți accepta sau refuza.</p>
+  <div class="cookie-banner-buttons">
+    <button type="button" class="cookie-accept">Accept</button>
+    <button type="button" class="cookie-decline">Refuz</button>
+  </div>
+</div>
+<script>
+(function () {
+  var banner = document.getElementById('cookie-banner');
+  var choice = null;
+  try { choice = localStorage.getItem('cookie-consent'); } catch (e) {}
+  if (choice === 'granted') {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+  } else if (choice === 'denied') {
+    banner.hidden = true;
+  } else {
+    banner.hidden = false;
+  }
+  function save(value) {
+    try { localStorage.setItem('cookie-consent', value); } catch (e) {}
+    banner.hidden = true;
+  }
+  banner.querySelector('.cookie-accept').addEventListener('click', function () {
+    gtag('consent', 'update', {'analytics_storage': 'granted'});
+    save('granted');
+  });
+  banner.querySelector('.cookie-decline').addEventListener('click', function () {
+    save('denied');
+  });
+})();
+</script>
 </body>
 </html>
